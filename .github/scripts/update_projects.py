@@ -6,10 +6,15 @@ import urllib.parse
 import urllib.request
 
 USERNAME = "thinuka-kusalmith"
-MAX_PROJECTS = 6  
+MAX_PROJECTS = 6
 SORT_BY = "created_at"  
 
-# Original brand colors + Shields.io logos
+
+EXCLUDE_REPOS = {
+    USERNAME.lower(),
+    ".github-workflows-snake.yml",
+}
+
 LANG_BADGES = {
     "Python": ("Python", "3776AB", "python", "white"),
     "JavaScript": ("JavaScript", "F7DF1E", "javascript", "black"),
@@ -39,13 +44,11 @@ def make_lang_badge(lang: str) -> str:
     if lang in LANG_BADGES:
         label, color, logo, logo_color = LANG_BADGES[lang]
         return f'<img src="https://img.shields.io/badge/{label}-{color}?style=flat-square&logo={logo}&logoColor={logo_color}" />'
-    label = escape_badge(lang)
-    return f'<img src="https://img.shields.io/badge/{label}-8B5CF6?style=flat-square" />'
+    return f'<img src="https://img.shields.io/badge/{escape_badge(lang)}-8B5CF6?style=flat-square" />'
 
 
 def make_topic_badge(topic: str) -> str:
-    label = escape_badge(topic)
-    return f'<img src="https://img.shields.io/badge/{label}-1E293B?style=flat-square&labelColor=1E293B" />'
+    return f'<img src="https://img.shields.io/badge/{escape_badge(topic)}-1E293B?style=flat-square&labelColor=1E293B" />'
 
 
 def fetch_repos() -> list:
@@ -62,12 +65,11 @@ def fetch_repos() -> list:
     with urllib.request.urlopen(req) as resp:
         repos = json.loads(resp.read().decode("utf-8"))
 
-    # Profile repo එකයි fork කරපු repos ටිකයි අයින් කරනවා
     filtered = [
         r for r in repos
         if not r.get("fork")
-        and r.get("name", "").lower() != USERNAME.lower()
         and not r.get("archived")
+        and r.get("name", "").lower() not in EXCLUDE_REPOS
     ]
     filtered.sort(key=lambda r: r.get(SORT_BY) or "", reverse=True)
     return filtered[:MAX_PROJECTS]
@@ -91,21 +93,20 @@ def render_card(repo: dict, full_width: bool = False) -> str:
             f'<img src="https://img.shields.io/badge/%E2%AD%90_{stars}-0F172A?style=flat-square" />'
         )
 
-    badges_html = " ".join(badges)
     colspan = ' colspan="2"' if full_width else ' width="50%"'
+    badges_line = f"<br/><br/>\n{' '.join(badges)}" if badges else ""
 
     return (
-        f'      <td{colspan} valign="top">\n'
-        f'        <h4><a href="{url}">📦 {name}</a></h4>\n'
-        f'        <sub>{desc}</sub><br/><br/>\n'
-        f'        {badges_html}\n'
-        f'      </td>'
+        f'<td{colspan} valign="top">\n'
+        f'<h4><a href="{url}">📦 {name}</a></h4>\n'
+        f'<sub>{desc}</sub>{badges_line}\n'
+        f'</td>'
     )
 
 
 def build_table(repos: list) -> str:
     if not repos:
-        return "<p align=\"center\"><i>New projects coming soon...</i></p>"
+        return '<p align="center"><i>New projects coming soon...</i></p>'
 
     rows = []
     for i in range(0, len(repos), 2):
@@ -114,15 +115,9 @@ def build_table(repos: list) -> str:
             cells = render_card(pair[0]) + "\n" + render_card(pair[1])
         else:
             cells = render_card(pair[0], full_width=True)
-        rows.append(f"    <tr>\n{cells}\n    </tr>")
+        rows.append(f"<tr>\n{cells}\n</tr>")
 
-    return (
-        '<div align="center">\n'
-        "  <table>\n"
-        + "\n".join(rows)
-        + "\n  </table>\n"
-        "</div>"
-    )
+    return '<div align="center">\n<table>\n' + "\n".join(rows) + "\n</table>\n</div>"
 
 
 def main():
