@@ -8,15 +8,25 @@ import urllib.request
 
 USERNAME = "thinuka-kusalmith"
 MAX_PROJECTS = 6
-SORT_BY = "created_at"  # අන්තිමට push කරපු ඒවා උඩට එන්න නම් "pushed_at" දාන්න
+SORT_BY = "created_at"  
 
-# Featured Projects & Top Languages වලින් hide කරන repos (lowercase නමින්)
+
 EXCLUDE_REPOS = {
     USERNAME.lower(),
     ".github-workflows-snake.yml",
 }
 
-# Shields.io badges (Featured Projects cards වලට)
+
+FALLBACK_LANGS = {
+    "Python": 40,
+    "JavaScript": 20,
+    "C++": 15,
+    "C#": 10,
+    "R": 8,
+    "HTML": 7,
+}
+
+
 LANG_BADGES = {
     "Python": ("Python", "3776AB", "python", "white"),
     "JavaScript": ("JavaScript", "F7DF1E", "javascript", "black"),
@@ -34,35 +44,35 @@ LANG_BADGES = {
     "Go": ("Go", "00ADD8", "go", "white"),
 }
 
-# Authentic brand colors (Top Languages SVG card එකට)
+
 LANG_HEX = {
-    "Python": "#3776AB",
+    "Python": "#4B8BBE",
     "JavaScript": "#F7DF1E",
     "TypeScript": "#3178C6",
-    "C#": "#239120",
-    "C++": "#00599C",
+    "C#": "#39B54A",
+    "C++": "#0086D4",
     "C": "#A8B9CC",
-    "R": "#276DC3",
+    "R": "#3884E0",
     "HTML": "#E34F26",
-    "CSS": "#1572B6",
+    "CSS": "#2684FF",
     "Jupyter Notebook": "#F37626",
     "Shell": "#4EAA25",
-    "Dart": "#0175C2",
-    "SQL": "#336791",
-    "PLpgSQL": "#336791",
+    "Dart": "#29B6F6",
+    "SQL": "#5B9BD5",
+    "PLpgSQL": "#5B9BD5",
     "Rust": "#DEA584",
     "Go": "#00ADD8",
-    "Java": "#ED8B00",
-    "Kotlin": "#7F52FF",
-    "PHP": "#777BB4",
-    "Other": "#8B5CF6",
+    "Java": "#F89820",
+    "Kotlin": "#A97BFF",
+    "PHP": "#8892BF",
+    "Other": "#C084FC",
 }
 
 DISPLAY_NAMES = {
     "Jupyter Notebook": "Jupyter",
 }
 
-FALLBACK_COLORS = ["#8B5CF6", "#38BDF8", "#C084FC", "#6366F1", "#2DD4BF", "#F472B6"]
+FALLBACK_COLORS = ["#4B8BBE", "#F7DF1E", "#39B54A", "#E34F26", "#2684FF", "#C084FC"]
 FONT = "Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
 
 
@@ -172,58 +182,51 @@ def build_table(repos: list) -> str:
 
 
 def build_top_langs_svg(lang_totals: dict, repo_count: int, total_stars: int, total_forks: int) -> str:
-    total_bytes = sum(lang_totals.values())
+    is_live = sum(lang_totals.values()) > 0
+    data = lang_totals if is_live else FALLBACK_LANGS
+    badge_text = "AUTO-SYNC" if is_live else "CORE STACK"
+
+    total_val = sum(data.values())
     bar_rects = []
     body_svg = []
 
-    if total_bytes == 0:
-        bar_rects.append(
-            '<rect x="24" y="52" width="447" height="12" fill="url(#borderGrad)" opacity="0.35" />'
-        )
-        body_svg.append(
-            f'<text x="247.5" y="103" text-anchor="middle" font-family="{FONT}" font-size="12.5" font-weight="600" fill="#CBD5E1">No public code detected yet</text>'
-        )
-        body_svg.append(
-            f'<text x="247.5" y="123" text-anchor="middle" font-family="{FONT}" font-size="11" fill="#64748B">Language percentages auto-sync when you push to a public repo</text>'
-        )
+    sorted_langs = sorted(data.items(), key=lambda x: x[1], reverse=True)
+    if len(sorted_langs) > 6:
+        top_items = sorted_langs[:5]
+        other_val = sum(v for _, v in sorted_langs[5:])
+        top_items.append(("Other", other_val))
     else:
-        sorted_langs = sorted(lang_totals.items(), key=lambda x: x[1], reverse=True)
-        if len(sorted_langs) > 6:
-            top_items = sorted_langs[:5]
-            other_bytes = sum(v for _, v in sorted_langs[5:])
-            top_items.append(("Other", other_bytes))
+        top_items = sorted_langs
+
+    cur_x = 24.0
+    for idx, (lang, val) in enumerate(top_items):
+        color = LANG_HEX.get(lang, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
+        remaining = 471.0 - cur_x
+        if remaining <= 0:
+            break
+        if idx == len(top_items) - 1:
+            seg_w = remaining
         else:
-            top_items = sorted_langs
+            seg_w = min(remaining, max(2.0, round((val / total_val) * 447.0, 2)))
+        bar_rects.append(
+            f'<rect x="{cur_x:.2f}" y="52" width="{seg_w:.2f}" height="12" fill="{color}" />'
+        )
+        cur_x += seg_w
 
-        cur_x = 24.0
-        for idx, (lang, b) in enumerate(top_items):
-            color = LANG_HEX.get(lang, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
-            remaining = 471.0 - cur_x
-            if remaining <= 0:
-                break
-            if idx == len(top_items) - 1:
-                seg_w = remaining
-            else:
-                seg_w = min(remaining, max(2.0, round((b / total_bytes) * 447.0, 2)))
-            bar_rects.append(
-                f'<rect x="{cur_x:.2f}" y="52" width="{seg_w:.2f}" height="12" fill="{color}" />'
-            )
-            cur_x += seg_w
-
-        for idx, (lang, b) in enumerate(top_items):
-            col = idx % 2
-            row = idx // 2
-            cx = 24 if col == 0 else 260
-            pct_x = 234 if col == 0 else 471
-            ry = 87 + row * 23
-            color = LANG_HEX.get(lang, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
-            label = html.escape(DISPLAY_NAMES.get(lang, lang))
-            pct = (b / total_bytes) * 100.0
-            body_svg.append(
-                f'<circle cx="{cx + 5}" cy="{ry - 4}" r="4.5" fill="{color}" />'
-                f'<text x="{cx + 17}" y="{ry}" font-family="{FONT}" font-size="12" font-weight="600" fill="#E2E8F0">{label}</text>'
-                f'<text x="{pct_x}" y="{ry}" text-anchor="end" font-family="{FONT}" font-size="11.5" fill="#94A3B8">{pct:.1f}%</text>'
-            )
+    for idx, (lang, val) in enumerate(top_items):
+        col = idx % 2
+        row = idx // 2
+        cx = 24 if col == 0 else 260
+        pct_x = 234 if col == 0 else 471
+        ry = 87 + row * 23
+        color = LANG_HEX.get(lang, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
+        label = html.escape(DISPLAY_NAMES.get(lang, lang))
+        pct = (val / total_val) * 100.0
+        body_svg.append(
+            f'<circle cx="{cx + 5}" cy="{ry - 4}" r="4.5" fill="{color}" />'
+            f'<text x="{cx + 17}" y="{ry}" font-family="{FONT}" font-size="12" font-weight="700" fill="{color}">{label}</text>'
+            f'<text x="{pct_x}" y="{ry}" text-anchor="end" font-family="{FONT}" font-size="11.5" fill="#CBD5E1">{pct:.1f}%</text>'
+        )
 
     bar_markup = "\n    ".join(bar_rects)
     body_markup = "\n  ".join(body_svg)
@@ -247,8 +250,8 @@ def build_top_langs_svg(lang_totals: dict, repo_count: int, total_stars: int, to
   <rect x="1" y="1" width="493" height="193" rx="14" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
 
   <text x="24" y="34" font-family="{FONT}" font-size="16" font-weight="700" fill="#38BDF8">Top Languages</text>
-  <rect x="384" y="18" width="87" height="22" rx="11" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="0.8" />
-  <text x="427.5" y="32.5" text-anchor="middle" font-family="{FONT}" font-size="9.5" font-weight="600" fill="#C084FC" letter-spacing="0.6">AUTO-SYNC</text>
+  <rect x="380" y="18" width="91" height="22" rx="11" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="0.8" />
+  <text x="425.5" y="32.5" text-anchor="middle" font-family="{FONT}" font-size="9.5" font-weight="600" fill="#C084FC" letter-spacing="0.6">{badge_text}</text>
 
   <rect x="24" y="52" width="447" height="12" rx="6" fill="#1E293B" />
   <g clip-path="url(#barClip)">
