@@ -61,9 +61,7 @@
 
 ---
 
-### 🚀 Featured Projects
 
-<div align="center">
 ### 🚀 Featured Projects
 
 <!-- PROJECTS:START -->
