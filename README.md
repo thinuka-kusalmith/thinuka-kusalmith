@@ -65,29 +65,17 @@
 ### 🚀 Featured Projects
 
 <!-- PROJECTS:START -->
-<div align="center">
-  <table>
-    <tr>
-      <td colspan="2" valign="top">
-        <h4><a href="https://github.com/thinuka-kusalmith/.github-workflows-snake.yml">📦 .github-workflows-snake.yml</a></h4>
-        <sub>No description added yet.</sub><br/><br/>
-        
-      </td>
-    </tr>
-  </table>
-</div>
 <!-- PROJECTS:END -->
 
-</div>
 
 ---
 
 ### 📊 Language Breakdown & Activity
 
 <div align="center">
-  <img height="175em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=thinuka-kusalmith&layout=compact&langs_count=8&bg_color=0D1117&border_color=8B5CF6&title_color=38BDF8&text_color=C9D1D9" alt="Top Languages" />
-  <img height="175em" src="https://github-readme-stats.vercel.app/api?username=thinuka-kusalmith&show_icons=true&bg_color=0D1117&border_color=38BDF8&title_color=C084FC&text_color=C9D1D9&icon_color=38BDF8" alt="GitHub Stats" />
+  <img width="100%" src="https://streak-stats.demolab.com?user=thinuka-kusalmith&theme=tokyonight&background=0D1117&border=8B5CF6&stroke=8B5CF6&ring=38BDF8&fire=C084FC&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=38BDF8&sideLabels=C084FC&dates=8B949E" alt="GitHub Streak" />
 </div>
+
 
 <div align="center">
   <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=thinuka-kusalmith&bg_color=0D1117&color=38BDF8&line=9D4EDD&point=38BDF8&area=true&area_color=7B2CBF&hide_border=false&custom_title=Contribution%20Activity" alt="Activity Graph" />
