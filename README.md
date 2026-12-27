@@ -64,41 +64,11 @@
 ### 🚀 Featured Projects
 
 <div align="center">
-  <table>
-    <tr>
-      <td width="50%" valign="top">
-        <h4><a href="https://github.com/thinuka-kusalmith">🤖 F.R.E.Y.A. — Offline AI Assistant</a></h4>
-        <sub>Local multi-agent tactical AI orchestrator with voice pipeline and memory architecture.</sub><br/><br/>
-        <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-        <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
-        <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" />
-      </td>
-      <td width="50%" valign="top">
-        <h4><a href="https://github.com/thinuka-kusalmith">📈 AlgoTrade SMC / ICT Engine</a></h4>
-        <sub>Algorithmic Forex, Gold & Crypto trading models and custom execution scripts.</sub><br/><br/>
-        <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-        <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
-        <img src="https://img.shields.io/badge/TradingView-131722?style=flat-square&logo=tradingview&logoColor=2962FF" />
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" valign="top">
-        <h4><a href="https://github.com/thinuka-kusalmith">🔧 ESP32-S3 Sensor Fusion & Edge IoT</a></h4>
-        <sub>Embedded hardware telemetry, TFT touch display interface, and real-time SD logging.</sub><br/><br/>
-        <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" />
-        <img src="https://img.shields.io/badge/ESP32--S3-E7352C?style=flat-square&logo=espressif&logoColor=white" />
-        <img src="https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white" />
-      </td>
-      <td width="50%" valign="top">
-        <h4><a href="https://github.com/thinuka-kusalmith">📊 Kaggle Datasets & ML Pipelines</a></h4>
-        <sub>Curated historical market & geospatial datasets with exploratory data analysis notebooks.</sub><br/><br/>
-        <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-        <img src="https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white" />
-        <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" />
-        <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white" />
-      </td>
-    </tr>
-  </table>
+### 🚀 Featured Projects
+
+<!-- PROJECTS:START -->
+<!-- PROJECTS:END -->
+
 </div>
 
 ---
