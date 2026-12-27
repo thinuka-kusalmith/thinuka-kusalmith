@@ -15,10 +15,10 @@
 <a href="https://www.linkedin.com/in/thinuka-kusalmith" target="_blank">
 <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logoColor=white" alt="LinkedIn" />
 </a>
-<a href="https://www.kaggle.com/YOUR_KAGGLE_USERNAME" target="_blank">
+<a href="https://www.kaggle.com/thinukakusalmith06" target="_blank">
 <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white" alt="Kaggle" />
 </a>
-<a href="mailto:YOUR_EMAIL@gmail.com" target="_blank">
+<a href="mailto:thinukakusalmith6@gmail.com" target="_blank">
 <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
 </a>
 </p>
