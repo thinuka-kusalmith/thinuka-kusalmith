@@ -67,6 +67,17 @@
 ### 🚀 Featured Projects
 
 <!-- PROJECTS:START -->
+<div align="center">
+  <table>
+    <tr>
+      <td colspan="2" valign="top">
+        <h4><a href="https://github.com/thinuka-kusalmith/.github-workflows-snake.yml">📦 .github-workflows-snake.yml</a></h4>
+        <sub>No description added yet.</sub><br/><br/>
+        
+      </td>
+    </tr>
+  </table>
+</div>
 <!-- PROJECTS:END -->
 
 </div>
