@@ -64,6 +64,7 @@
 ### 🚀 Featured Projects
 
 <!-- PROJECTS:START -->
+<p align="center"><i>New projects coming soon...</i></p>
 <!-- PROJECTS:END -->
 
 ---
