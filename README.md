@@ -92,3 +92,7 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00D4FF,50:6366F1,100:7B2CBF&height=85&section=footer" alt="Footer Wave" />
 </p>
 
+<!-- Purple + Blue Dark Theme  -->
+<p align="center">
+  <img width="99%" src="./profile-3d-contrib/profile-night-view.svg" alt="3D Contributions" />
+</p>
